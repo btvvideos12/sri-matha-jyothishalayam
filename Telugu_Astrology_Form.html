@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>జన్మ చక్రం - Complete Astrology Forms</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;700;900&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #8B0000;
+            --maroon: #6B0000;
+            --border-red: #4A0000;
+            --bg-cream: #FFF8F0;
+            --text-dark: #2C1810;
+            --gold: #D4AF37;
+            --input-bg: #FFFFFF;
+            --teal: #008B8B;
+            --purple: #800080;
+        }
+
+        body {
+            font-family: 'Noto Sans Telugu', sans-serif;
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFE4D6 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto 60px;
+            background: white;
+            border: 8px solid var(--border-red);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            page-break-after: always;
+        }
+
+        .decorative-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--maroon) 0px,
+                var(--maroon) 8px,
+                transparent 8px,
+                transparent 16px
+            );
+            z-index: 10;
+        }
+
+        .ornamental-corner {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: var(--maroon);
+            clip-path: polygon(0 0, 100% 0, 100% 30%, 30% 100%, 0 100%);
+            z-index: 5;
+        }
+
+        .ornamental-corner.top-left { top: -4px; left: -4px; }
+        .ornamental-corner.top-right { top: -4px; right: -4px; transform: rotate(90deg); }
+        .ornamental-corner.bottom-left { bottom: -4px; left: -4px; transform: rotate(-90deg); }
+        .ornamental-corner.bottom-right { bottom: -4px; right: -4px; transform: rotate(180deg); }
+
+        .temple-header {
+            text-align: center;
+            padding: 60px 40px 20px;
+            position: relative;
+        }
+
+        .temple-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background: radial-gradient(circle, var(--teal), var(--maroon));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            border: 4px solid var(--gold);
+        }
+
+        .temple-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--maroon);
+            margin: 10px 0;
+            line-height: 1.4;
+        }
+
+        .temple-subtitle {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--teal), var(--maroon));
+            color: white;
+            padding: 15px;
+            margin: 20px 40px;
+            border-radius: 8px;
+        }
+
+        .temple-contact {
+            font-size: 14px;
+            color: var(--text-dark);
+            font-weight: 700;
+            padding: 10px;
+        }
+
+        .deity-section {
+            background: linear-gradient(to bottom, var(--teal), var(--maroon));
+            padding: 30px;
+            margin: 20px 40px;
+            position: relative;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .deity-image-placeholder {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 4px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .deity-image-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+        .deity-image-placeholder input[type="file"] { display: none; }
+        .deity-image-placeholder:hover { opacity: 0.9; }
+
+        .image-upload-hint {
+            position: absolute;
+            bottom: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 15px;
+            font-size: 12px;
+            border-radius: 20px;
+        }
+
+        .side-deities {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 60px;
+            color: var(--maroon);
+        }
+        .side-deities.left { left: -30px; }
+        .side-deities.right { right: -30px; }
+
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-size: 24px;
+            font-weight: 900;
+            color: white;
+            padding: 20px;
+        }
+
+        .services-section {
+            background: var(--maroon);
+            color: white;
+            padding: 20px 40px;
+            margin: 20px 40px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .services-note {
+            background: white;
+            border: 3px solid var(--maroon);
+            border-radius: 50px;
+            padding: 20px 30px;
+            margin: 20px 40px;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .info-content {
+            padding: 60px 50px 50px;
+            line-height: 2;
+            font-size: 16px;
+        }
+
+        .info-paragraph {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .info-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-list li {
+            padding: 12px 0 12px 40px;
+            position: relative;
+            border-bottom: 1px solid #EEE;
+        }
+
+        .info-list li::before {
+            content: '⚛';
+            position: absolute;
+            left: 0;
+            font-size: 24px;
+            color: var(--maroon);
+        }
+
+        .closing-note {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(to right, transparent, rgba(139, 0, 0, 0.1), transparent);
+        }
+
+        .signature {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--maroon);
+            margin: 30px 0;
+        }
+
+        .deity-symbol {
+            text-align: center;
+            padding: 50px 0 20px;
+            font-size: 60px;
+            color: var(--primary-red);
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--maroon), var(--border-red));
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 0 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .page-content {
+            padding: 0 50px 50px;
+        }
+
+        .verse {
+            text-align: center;
+            font-family: 'Tiro Devanagari Sanskrit', serif;
+            font-style: italic;
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.1), transparent);
+        }
+
+        .chart-grid {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 30px auto;
+            border: 3px solid var(--border-red);
+            background: white;
+        }
+
+        .chart-grid::before,
+        .chart-grid::after {
+            content: '';
+            position: absolute;
+            background: var(--border-red);
+        }
+
+        .chart-grid::before {
+            width: 2px; height: 100%; left: 50%; top: 0;
+            transform: translateX(-50%);
+        }
+
+        .chart-grid::after {
+            width: 100%; height: 2px; top: 50%; left: 0;
+            transform: translateY(-50%);
+        }
+
+        .chart-diagonals {
+            position: absolute;
+            width: 100%; height: 100%;
+            top: 0; left: 0;
+            pointer-events: none;
+        }
+
+        .chart-diagonals::before,
+        .chart-diagonals::after {
+            content: '';
+            position: absolute;
+            width: 141%; height: 2px;
+            background: var(--border-red);
+            top: 50%; left: 50%;
+        }
+
+        .chart-diagonals::before { transform: translate(-50%, -50%) rotate(45deg); }
+        .chart-diagonals::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+        .chart-cell {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .chart-cell[data-house="12"] { top: 0; left: 0; width: 50%; height: 33.33%; }
+        .chart-cell[data-house="1"] { top: 0; right: 0; width: 50%; height: 33.33%; }
+        .chart-cell[data-house="2"] { top: 33.33%; right: 0; width: 33.33%; height: 33.33%; }
+        .chart-cell[data-house="3"] { bottom: 0; right: 0; width: 50%; height: 33.33%; }
+        .chart-cell[data-house="4"] { bottom: 0; right: 50%; width: 50%; height: 33.33%; }
+        .chart-cell[data-house="5"] { bottom: 33.33%; left: 0; width: 33.33%; height: 33.33%; }
+        .chart-cell[data-house="6"] { top: 0; left: 0; width: 33.33%; height: 50%; }
+        .chart-cell[data-house="7"] { top: 50%; left: 0; width: 33.33%; height: 50%; }
+        .chart-cell[data-house="8"] { top: 33.33%; right: 33.33%; width: 33.33%; height: 33.33%; }
+        .chart-cell[data-house="9"] { top: 0; right: 33.33%; width: 33.33%; height: 33.33%; }
+        .chart-cell[data-house="10"] { bottom: 33.33%; right: 0; width: 33.33%; height: 33.33%; }
+        .chart-cell[data-house="11"] { bottom: 0; left: 33.33%; width: 33.33%; height: 33.33%; }
+
+        .chart-cell.center {
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #FFE699, #FFD966);
+            font-size: 16px;
+            line-height: 1.3;
+            padding: 10px;
+            pointer-events: none;
+            width: auto; height: auto;
+            z-index: 10;
+        }
+
+        .chart-cell input {
+            width: 100%; height: 100%;
+            border: none; background: transparent;
+            text-align: center;
+            font-family: 'Noto Sans Telugu', sans-serif;
+            font-size: 14px; font-weight: 700;
+            padding: 5px;
+        }
+
+        .chart-cell input:focus {
+            outline: none;
+            background: rgba(255, 230, 153, 0.3);
+        }
+
+        .form-section { margin-bottom: 30px; }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .form-label {
+            font-weight: 700;
+            color: var(--text-dark);
+            background: linear-gradient(to right, #F0E6E6, transparent);
+            padding: 12px 15px;
+            border-left: 4px solid var(--primary-red);
+            font-size: 15px;
+        }
+
+        .form-input {
+            border: 2px solid #DDD;
+            padding: 12px 15px;
+            font-family: 'Noto Sans Telugu', sans-serif;
+            font-size: 15px;
+            background: var(--input-bg);
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+        }
+
+        .table-container {
+            margin: 30px 0;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 2px solid var(--border-red);
+        }
+
+        th {
+            background: linear-gradient(135deg, #4472C4, #2E5C9A);
+            color: white;
+            padding: 12px;
+            font-weight: 700;
+            border: 1px solid #2E5C9A;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        td {
+            border: 1px solid #DDD;
+            padding: 10px;
+            text-align: center;
+        }
+
+        td input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            text-align: center;
+            font-family: 'Noto Sans Telugu', sans-serif;
+            font-size: 14px;
+        }
+
+        td input:focus {
+            outline: none;
+            background: #FFFEF0;
+        }
+
+        .planet-name {
+            font-weight: 700;
+            background: #F8F8F8;
+        }
+
+        .charts-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .chart-wrapper { text-align: center; }
+
+        .chart-title {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+
+        /* ===== FIXED THREE COLUMNS FOR DASHA PAGE ===== */
+        .three-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .column-section {
+            border: 2px solid var(--border-red);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .column-header {
+            background: linear-gradient(135deg, #4472C4, #2E5C9A);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* Sub-header with 3 proper columns: సంII / నెల / రోజు */
+        .column-subheader {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            background: #E7E6E6;
+            border-bottom: 2px solid var(--border-red);
+        }
+
+        .column-subheader div {
+            padding: 6px 4px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 12px;
+            border-right: 1px solid #CCC;
+            color: var(--text-dark);
+        }
+
+        .column-subheader div:last-child { border-right: none; }
+
+        /* Each dasha row: label + 3 inputs */
+        .dasha-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            border-bottom: 1px solid #EEE;
+        }
+
+        .dasha-row:last-child { border-bottom: none; }
+
+        .dasha-row input {
+            border: none;
+            border-right: 1px solid #EEE;
+            padding: 6px 4px;
+            text-align: center;
+            font-family: 'Noto Sans Telugu', sans-serif;
+            font-size: 13px;
+            width: 100%;
+            background: transparent;
+        }
+
+        .dasha-row input:last-child { border-right: none; }
+
+        .dasha-row input:focus {
+            outline: none;
+            background: #FFFEF0;
+        }
+
+        /* Planet label row for dasha */
+        .dasha-planet-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            background: linear-gradient(to right, #F0E6E6, #FFF8F8);
+            border-bottom: 1px solid #DDD;
+        }
+
+        .dasha-planet-label {
+            padding: 5px 4px;
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--maroon);
+            text-align: center;
+            border-right: 1px solid #DDD;
+            grid-column: 1 / -1;
+            background: linear-gradient(to right, #F0E6E6, #FFE8E8);
+        }
+
+        .dasha-sub-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            border-bottom: 1px solid #EEE;
+        }
+
+        .dasha-sub-row input {
+            border: none;
+            border-right: 1px solid #EEE;
+            padding: 5px 3px;
+            text-align: center;
+            font-family: 'Noto Sans Telugu', sans-serif;
+            font-size: 12px;
+            width: 100%;
+            background: transparent;
+        }
+
+        .dasha-sub-row input:last-child { border-right: none; }
+        .dasha-sub-row input:focus { outline: none; background: #FFFEF0; }
+
+        /* ===== END FIXED DASHA STYLES ===== */
+
+        .notes-section { margin: 30px 0; }
+
+        .note-row {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 0;
+            margin-bottom: 0;
+            border-bottom: 1px solid #DDD;
+        }
+
+        .note-label {
+            background: linear-gradient(135deg, #FFE699, #FFD966);
+            padding: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 2px solid var(--border-red);
+        }
+
+        .note-input {
+            border: none;
+            padding: 15px;
+            font-family: 'Noto Sans Telugu', sans-serif;
+            min-height: 80px;
+        }
+
+        .note-input:focus {
+            outline: none;
+            background: #FFFEF0;
+        }
+
+        .action-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .action-button {
+            background: linear-gradient(135deg, var(--maroon), var(--border-red));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(139, 0, 0, 0.4);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(139, 0, 0, 0.5);
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .page-container { max-width: 100%; margin: 0; box-shadow: none; page-break-after: always; }
+            .action-buttons { display: none; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-container { animation: fadeIn 0.6s ease-out; }
+    </style>
+</head>
+<body>
+    <!-- Page 0: Temple Front Page -->
+    <div class="page-container">
+        <div class="decorative-border"></div>
+        <div class="ornamental-corner top-left"></div>
+        <div class="ornamental-corner top-right"></div>
+        <div class="ornamental-corner bottom-left"></div>
+        <div class="ornamental-corner bottom-right"></div>
+        
+        <div class="temple-header">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div style="font-size: 16px; font-weight: 700;">శ్రీ మాత్రే నమః</div>
+                <div class="temple-logo">🕉️</div>
+                <div style="font-size: 16px; font-weight: 700;">శ్రీ మహా గణాధిపతయే నమః</div>
+            </div>
+            <div style="font-size: 18px; font-weight: 700; margin: 10px 0;">అశ్వత్థ</div>
+            <div style="font-size: 18px; font-weight: 700; margin: 10px 0;">క్షేత్రం</div>
+            <div style="font-size: 18px; font-weight: 700; margin: 10px 0;">శ్రీరస్తు</div>
+            <div style="font-size: 18px; font-weight: 700; margin: 10px 0;">శుభమస్తు</div>
+            <div class="temple-title">శ్రీశ్రీశ్రీ లలితా రాజరాజేశ్వరి బాలా</div>
+        </div>
+
+        <div class="temple-subtitle">శ్రీచక్ర రాజ నిలయ ఆలయం</div>
+
+        <div class="temple-contact">
+            శ్రీదేవి పీఠం, నందగిరిపేట, శ్రీకాకుళం జిల్లా సెల్: 9573181046, 8179171046
+        </div>
+
+        <div class="deity-section">
+            <div class="vertical-text" style="position: absolute; left: 10px;">అశ్వత్థ క్షేత్రం</div>
+            <div class="deity-image-placeholder" onclick="document.getElementById('deityImageUpload').click()">
+                <input type="file" id="deityImageUpload" accept="image/*" onchange="loadDeityImage(event)">
+                <div id="deityImageContent" style="text-align: center; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                    <div>
+                        <div style="font-size: 40px;">🕉️</div>
+                        <div style="font-size: 24px; margin-top: 10px;">దేవతా చిత్రము</div>
+                    </div>
+                </div>
+                <div class="image-upload-hint">📷 Click to upload image</div>
+            </div>
+            <div class="vertical-text" style="position: absolute; right: 10px;">శ్రీదేవి పీఠం</div>
+            <div class="side-deities left">🙏</div>
+            <div class="side-deities right">🙏</div>
+        </div>
+
+        <div class="services-section">శ్రీ మాతా జ్యోతిషాలయం</div>
+
+        <div class="temple-contact" style="text-align: center; margin: 20px 0;">
+            పీరాధిపతి మరియు ధర్మకర్త<br><br>
+            శ్రీదేవి పీఠం, నందగిరిపేట, సెల్: 9573181046<br>
+            శ్రీకాకుళం జిల్లా<br>
+            8179171046<br><br>
+            జాతక, గోచార, గ్రహ, బాలగ్రహ యంత్రములు, రక్షలు లభించును.<br><br>
+            గమనిక: ప్రతి ఆదివారం ఉ॥ 8 గంటల నుండి సా॥ 5 గంటల వరకు<br>
+            మేడమీద, మెట్టూరు సెంటర్, కొత్తూరు రోడ్లో సంప్రదించగలరు
+        </div>
+
+        <div class="services-note">
+            జాతక, వాస్తు, ఆగమ, ధర్మశాస్త్ర విషయాలతోపాటు<br>
+            వివాహాది శుభకార్యక్రమంలకు<br>
+            సుముహూర్తంలు<br>
+            నిర్ణయించబడును.
+        </div>
+    </div>
+
+    <!-- Page 1: Temple Info Page -->
+    <div class="page-container">
+        <div class="decorative-border"></div>
+        <div class="ornamental-corner top-left"></div>
+        <div class="ornamental-corner top-right"></div>
+        <div class="ornamental-corner bottom-left"></div>
+        <div class="ornamental-corner bottom-right"></div>
+        
+        <div class="temple-header">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <div style="font-size: 16px; font-weight: 700;">శ్రీరస్తు</div>
+                <div class="temple-logo" style="width: 60px; height: 60px; font-size: 35px;">🕉️</div>
+                <div style="font-size: 16px; font-weight: 700;">శుభమస్తు</div>
+            </div>
+            <div style="font-size: 20px; font-weight: 900; color: var(--maroon); margin: 15px 0;">అశ్వత్థ క్షేత్రం</div>
+            <div style="font-size: 18px; font-weight: 700; margin: 10px 0;">
+                శ్రీశ్రీశ్రీ లలితా రాజరాజేశ్వరి బాల <span style="color: var(--maroon);">శ్రీచక్ర రాజ నిలయ ఆలయం</span>
+            </div>
+        </div>
+
+        <div class="temple-contact" style="text-align: center; margin: 20px 40px;">
+            శ్రీదేవి పీఠం, నందగిరిపేట గ్రామం<br>
+            చింతాడ దరి, ఆమదాలవలస, శ్రీకాకుళం జిల్లా
+        </div>
+
+        <div class="info-content">
+            <div class="info-paragraph">
+                శ్రీకాకుళం జిల్లాలో ప్రప్రథమ శ్రీచక్రయంత్ర సహిత శ్రీచక్రరాజంపై మహాలక్ష్మి 
+                మహాసరస్వతి, లలితా బాలత్రిపుర సుందరి దేవి నందగిరిపేట గ్రామంలో వెలసింది. 
+                మహిమాన్వితమైన ఖడ్గసిధ్యర్థ శక్తులకు నిలయమైన శ్రీచక్రరాజం అఖండ యోగాన్ని 
+                భోగభాగ్యాలను ఇచ్చును. వివాహ, సంతాన, విద్యా, ఆరోగ్య, ఉద్యోగ యోగంలను 
+                అందజేయగల ఏకైక దేవాలయం (శ్రీదేవిపీఠం) భక్తులెల్లరు దర్శించి శ్రీమాతా అనుగ్రహం 
+                పొందగలరని ప్రార్ధన.
+            </div>
+
+            <div class="info-paragraph">
+                ఓంకార స్వరూపిణి, అమ్మలగన్న అమ్మ, జన్మ జన్మలతల్లి, త్రికోణవాసి, మణిద్వీపవాసి 
+                ప్రకృతి స్వరూపిణీ, శాంతమూర్తి, సంకటహరిణి, సంతోషి తరగని లక్ష్మి- చెరగని విద్య ఇచ్చే 
+                యోగమూర్తి శ్రీ లలితా బాల త్రిపుర సుందరి.
+            </div>
+
+            <div class="info-paragraph" style="font-weight: 700; margin: 25px 0;">గమనిక:</div>
+
+            <ul class="info-list">
+                <li>ప్రతి పౌర్ణమి, ఏకాదశి పర్వదినాలలో అమ్మవారికి ప్రత్యేక పూజలు జరుగును. పౌర్ణమికి లలితా దేవి హోమం జరుగుతుంది.</li>
+                <li>ప్రతి మంగళవారం, శుక్రవారం అమ్మవారి ఆలయంలో పూజలు జరుగును.</li>
+                <li>కుజదోష నివారణ, వివాహ అనుకూలయోగం కొరకు మంగళవారం ఖడ్గమాల పూజలు జరుగును.</li>
+                <li>కాల సర్పయోగ దోష నివారణకు శనిగ్రహ దోష ఉపశమనంనకు సంతాన సాపల్యత యోగంకు శనివారం ఖడ్గమాల పూజలు జరుగును.</li>
+                <li>సత్యన్నారాయణ స్వామి వ్రతాలు, రుద్రాభిషేకాలు జరుపబడును.</li>
+            </ul>
+
+            <div class="closing-note">
+                పై పూజలు జరుపుకోవాల్సినవారు ముందుగ ఆలయ నిర్వాహకులకు నేరుగా గాని ఫోన్లో గాని సంప్రదించవలెను.
+            </div>
+
+            <div class="signature">ఇట్లు<br>దర్శకత్వ</div>
+
+            <div class="temple-contact" style="text-align: center; margin-top: 30px;">
+                శ్రీదేవి పీఠం, నందగిరిపేట, సెల్: 9573181046, 8179171046
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Birth Details with Editable Chart -->
+    <div class="page-container">
+        <div class="ornamental-corner top-left"></div>
+        <div class="ornamental-corner top-right"></div>
+        <div class="ornamental-corner bottom-left"></div>
+        <div class="ornamental-corner bottom-right"></div>
+        
+        <div class="deity-symbol">🕉️</div>
+        
+        <div class="page-header">
+            <h1>జన్మ పత్రిక</h1>
+        </div>
+
+        <div class="page-content">
+            <div class="verse">
+                ఆయుః ప్రజ్ఞా యశోలక్షి పుత్రధాన్యాత్మ నుష్ఠితా ।<br>
+                ఆరోగ్యం చహ సౌఖ్యంచ కనాధ సమాప్తితే ॥<br><br>
+                జననీ జన్మ సౌఖ్యానం వధమీ కులసంవధం।<br>
+                చదమీపుర్య పుత్రాధ్యా లీఖంతే జనుకజికిః॥
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-diagonals"></div>
+                <div class="chart-cell center">రాశి<br>చక్రం</div>
+                <div class="chart-cell" data-house="12"><input type="text" placeholder="12"></div>
+                <div class="chart-cell" data-house="1"><input type="text" placeholder="1"></div>
+                <div class="chart-cell" data-house="2"><input type="text" placeholder="2"></div>
+                <div class="chart-cell" data-house="3"><input type="text" placeholder="3"></div>
+                <div class="chart-cell" data-house="4"><input type="text" placeholder="4"></div>
+                <div class="chart-cell" data-house="5"><input type="text" placeholder="5"></div>
+                <div class="chart-cell" data-house="6"><input type="text" placeholder="6"></div>
+                <div class="chart-cell" data-house="7"><input type="text" placeholder="7"></div>
+                <div class="chart-cell" data-house="8"><input type="text" placeholder="8"></div>
+                <div class="chart-cell" data-house="9"><input type="text" placeholder="9"></div>
+                <div class="chart-cell" data-house="10"><input type="text" placeholder="10"></div>
+                <div class="chart-cell" data-house="11"><input type="text" placeholder="11"></div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-row">
+                    <div class="form-label">జన్మించిన వారి పేరు :</div>
+                    <input type="text" class="form-input" placeholder="పేరు నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">జన్మతేదీ :</div>
+                    <input type="text" class="form-input" placeholder="జన్మ తేదీ నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">జన్మస్థలం :</div>
+                    <input type="text" class="form-input" placeholder="జన్మ స్థలం నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">జన్మదినం :</div>
+                    <input type="text" class="form-input" placeholder="వారం నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">జన్మతెలుగు సైల :</div>
+                    <input type="text" class="form-input" placeholder="తెలుగు నెల నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">జన్మతి షక్తి/వహక :</div>
+                    <input type="text" class="form-input" placeholder="వివరాలు నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">జన్మనక్షత్రం :</div>
+                    <input type="text" class="form-input" placeholder="నక్షత్రం నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">సంవత్సరం :</div>
+                    <input type="text" class="form-input" placeholder="సంవత్సరం నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">అయనం :</div>
+                    <input type="text" class="form-input" placeholder="అయనం నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">ఋతువు :</div>
+                    <input type="text" class="form-input" placeholder="ఋతువు నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">మాసం :</div>
+                    <input type="text" class="form-input" placeholder="మాసం నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">పక్షం :</div>
+                    <input type="text" class="form-input" placeholder="పక్షం నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">తిథి :</div>
+                    <input type="text" class="form-input" placeholder="తిథి నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">వారం :</div>
+                    <input type="text" class="form-input" placeholder="వారం నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">నక్షత్రాధిపతి :</div>
+                    <input type="text" class="form-input" placeholder="నక్షత్రాధిపతి నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">యోగం :</div>
+                    <input type="text" class="form-input" placeholder="యోగం నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">లగ్నాధిపతి :</div>
+                    <input type="text" class="form-input" placeholder="లగ్నాధిపతి నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">అదృష్ట సంఖ్య :</div>
+                    <input type="text" class="form-input" placeholder="అదృష్ట సంఖ్య నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">అదృష్ట రంగు :</div>
+                    <input type="text" class="form-input" placeholder="అదృష్ట రంగు నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">అదృష్ట రత్నం :</div>
+                    <input type="text" class="form-input" placeholder="అదృష్ట రత్నం నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">వైధృతాదొరులు :</div>
+                    <input type="text" class="form-input" placeholder="వివరాలు నమోదు చేయండి">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">అదృష్ట వారం :</div>
+                    <input type="text" class="form-input" placeholder="అదృష్ట వారం నమోదు చేయండి">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2.5: Personal Details Form -->
+    <div class="page-container">
+        <div class="ornamental-corner top-left"></div>
+        <div class="ornamental-corner top-right"></div>
+        <div class="ornamental-corner bottom-left"></div>
+        <div class="ornamental-corner bottom-right"></div>
+        
+        <div class="deity-symbol">🕉️</div>
+        
+        <div class="page-header">
+            <h1>వ్యక్తిగత వివరములు</h1>
+        </div>
+
+        <div class="page-content">
+            <div style="font-size: 16px; line-height: 2.5; padding: 20px 0;">
+                <p style="margin-bottom: 20px;">
+                    స్వస్తిశ్రీ చాంద్రమానేన శ్రీ 
+                    <input type="text" style="width: 200px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                    నామ సంవత్సర
+                </p>
+
+                <p style="margin-bottom: 20px;">
+                    <input type="text" style="width: 150px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                    శుక్ల / బహుళ 
+                    <input type="text" style="width: 150px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                    వారం.
+                </p>
+
+                <p style="margin-bottom: 20px;">
+                    అనగా తేది 
+                    <input type="text" style="width: 150px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                    <input type="text" style="width: 150px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                    నక్షత్ర
+                </p>
+
+                <p style="margin-bottom: 20px;">
+                    <input type="text" style="width: 100px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                    పాదము 
+                    <input type="text" style="width: 200px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                    రాశి
+                </p>
+
+                <p style="margin-bottom: 20px;">
+                    <input type="text" style="width: 150px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                    ప్రయుక్త 
+                    <input type="text" style="width: 150px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                    లగ్నమందు పగలు / రాత్రి /
+                </p>
+
+                <p style="margin-bottom: 20px;">
+                    తె.జా గం. 
+                    <input type="text" style="width: 120px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                    ని॥లకు తెల్లవారితే 
+                    <input type="text" style="width: 150px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                    వారం
+                </p>
+
+                <p style="margin-bottom: 20px;">
+                    <input type="text" style="width: 150px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                    చి॥ 
+                    <input type="text" style="width: 300px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                </p>
+
+                <p style="margin-bottom: 20px;">
+                    చి॥ల॥సౌ॥ 
+                    <input type="text" style="width: 400px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                </p>
+
+                <p style="margin-bottom: 20px;">
+                    దంపతులకు 
+                    <input type="text" style="width: 300px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                </p>
+
+                <p style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <span style="background: #B3D9FF; padding: 10px 20px; border-radius: 5px; font-weight: 700;">సుపుత్ర / సుపుత్రిక</span>
+                </p>
+
+                <p style="margin-bottom: 20px;">చి॥ / చి॥ల॥సౌ॥</p>
+
+                <p style="margin-bottom: 20px;">
+                    <input type="text" style="width: 350px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px;">
+                    <input type="text" style="width: 400px; border: none; border-bottom: 2px dotted #333; padding: 5px; font-family: 'Noto Sans Telugu', sans-serif; font-size: 16px; margin-left: 20px;">
+                </p>
+
+                <p style="margin-top: 40px; display: flex; align-items: center; gap: 20px;">
+                    <label for="babyPhoto" style="cursor: pointer; display: inline-block;">
+                        <div style="width: 80px; height: 80px; border: 3px solid var(--maroon); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #f9f9f9; font-size: 40px; overflow: hidden;">
+                            <span id="babyPhotoPreview">👶</span>
+                            <input type="file" id="babyPhoto" accept="image/*" style="display: none;" onchange="loadBabyPhoto(event)">
+                        </div>
+                    </label>
+                    <span style="font-size: 18px; font-weight: 700; color: var(--maroon);">జననం జరిగినది.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Rashi and Navamsa Charts -->
+    <div class="page-container">
+        <div class="ornamental-corner top-left"></div>
+        <div class="ornamental-corner top-right"></div>
+        <div class="ornamental-corner bottom-left"></div>
+        <div class="ornamental-corner bottom-right"></div>
+        
+        <div class="page-header">
+            <h1>రవ్యాది సర్వగ్రహముల నక్షత్ర పాద ప్రవేశ అవస్థ విశేషములు</h1>
+        </div>
+
+        <div class="page-content">
+            <div class="charts-row">
+                <div class="chart-wrapper">
+                    <div class="chart-title">అంశ చక్రం</div>
+                    <div class="chart-grid">
+                        <div class="chart-diagonals"></div>
+                        <div class="chart-cell center">అంశ<br>చక్రం</div>
+                        <div class="chart-cell" data-house="12"><input type="text" placeholder="12"></div>
+                        <div class="chart-cell" data-house="1"><input type="text" placeholder="1"></div>
+                        <div class="chart-cell" data-house="2"><input type="text" placeholder="2"></div>
+                        <div class="chart-cell" data-house="3"><input type="text" placeholder="3"></div>
+                        <div class="chart-cell" data-house="4"><input type="text" placeholder="4"></div>
+                        <div class="chart-cell" data-house="5"><input type="text" placeholder="5"></div>
+                        <div class="chart-cell" data-house="6"><input type="text" placeholder="6"></div>
+                        <div class="chart-cell" data-house="7"><input type="text" placeholder="7"></div>
+                        <div class="chart-cell" data-house="8"><input type="text" placeholder="8"></div>
+                        <div class="chart-cell" data-house="9"><input type="text" placeholder="9"></div>
+                        <div class="chart-cell" data-house="10"><input type="text" placeholder="10"></div>
+                        <div class="chart-cell" data-house="11"><input type="text" placeholder="11"></div>
+                    </div>
+                </div>
+
+                <div class="chart-wrapper">
+                    <div class="chart-title">ఆరూఢ</div>
+                    <div class="chart-grid">
+                        <div class="chart-diagonals"></div>
+                        <div class="chart-cell center">ఆరూఢ</div>
+                        <div class="chart-cell" data-house="12"><input type="text" placeholder="12"></div>
+                        <div class="chart-cell" data-house="1"><input type="text" placeholder="1"></div>
+                        <div class="chart-cell" data-house="2"><input type="text" placeholder="2"></div>
+                        <div class="chart-cell" data-house="3"><input type="text" placeholder="3"></div>
+                        <div class="chart-cell" data-house="4"><input type="text" placeholder="4"></div>
+                        <div class="chart-cell" data-house="5"><input type="text" placeholder="5"></div>
+                        <div class="chart-cell" data-house="6"><input type="text" placeholder="6"></div>
+                        <div class="chart-cell" data-house="7"><input type="text" placeholder="7"></div>
+                        <div class="chart-cell" data-house="8"><input type="text" placeholder="8"></div>
+                        <div class="chart-cell" data-house="9"><input type="text" placeholder="9"></div>
+                        <div class="chart-cell" data-house="10"><input type="text" placeholder="10"></div>
+                        <div class="chart-cell" data-house="11"><input type="text" placeholder="11"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>సంఖ్య</th>
+                            <th>గ్రహాః</th>
+                            <th>నక్షత్ర</th>
+                            <th>పాదః</th>
+                            <th>రాశి</th>
+                            <th>స్యా.మి.ఉ.శ.ని.లి</th>
+                            <th>అవస్థ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td class="planet-name">రవి</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td>2</td><td class="planet-name">చంద్ర</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td>3</td><td class="planet-name">కుజ</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td>4</td><td class="planet-name">బుధ</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td>5</td><td class="planet-name">గురు</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td>6</td><td class="planet-name">శుక్ర</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td>7</td><td class="planet-name">శని</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td>8</td><td class="planet-name">రాహు</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                        <tr><td>9</td><td class="planet-name">కేతు</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <div class="form-label" style="margin-bottom: 15px;">అంశ లగ్నం :</div>
+                <div class="form-label" style="margin-bottom: 15px;">అస్తంగతః గ్రహాలు :</div>
+                <div class="form-label">వర్గోత్తమాంశ గ్రహాలు :</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Bhava Chart and Dasha Details -->
+    <div class="page-container">
+        <div class="ornamental-corner top-left"></div>
+        <div class="ornamental-corner top-right"></div>
+        <div class="ornamental-corner bottom-left"></div>
+        <div class="ornamental-corner bottom-right"></div>
+        
+        <div class="page-header">
+            <h1>భవన లగ్న-నక్షత్ర - పాద మహాదశ విశేషా విధరములు</h1>
+        </div>
+
+        <div class="page-content">
+            <div class="table-container">
+                <table style="margin-bottom: 30px;">
+                    <thead>
+                        <tr>
+                            <th style="width: 250px;">వివరాలు</th>
+                            <th>సంII</th>
+                            <th>నెల</th>
+                            <th>రోజు</th>
+                            <th>యోగాలు</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align: left; padding-left: 15px; font-weight: 700;">జననకాల లగ్నప్రమాణం</td>
+                            <td><input type="number" min="0" placeholder="సం॥"></td>
+                            <td><input type="number" min="0" max="11" placeholder="నెల"></td>
+                            <td><input type="number" min="0" max="30" placeholder="రోజు"></td>
+                            <td rowspan="12" style="vertical-align: top;"><textarea style="width:100%; height:280px; border:none; font-family:'Noto Sans Telugu',sans-serif; font-size:13px; resize:none; padding:5px;" placeholder="యోగాలు..."></textarea></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: left; padding-left: 15px; font-weight: 700;">జననకాల లగ్న మాత్రుక</td>
+                            <td><input type="number" min="0" placeholder="సం॥"></td>
+                            <td><input type="number" min="0" max="11" placeholder="నెల"></td>
+                            <td><input type="number" min="0" max="30" placeholder="రోజు"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: left; padding-left: 15px; font-weight: 700;">జననకాల లగ్న లేపనం</td>
+                            <td><input type="number" min="0" placeholder="సం॥"></td>
+                            <td><input type="number" min="0" max="11" placeholder="నెల"></td>
+                            <td><input type="number" min="0" max="30" placeholder="రోజు"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: left; padding-left: 15px; font-weight: 700;">జననకాల నక్షత్రాధ్యంతం</td>
+                            <td><input type="number" min="0" placeholder="సం॥"></td>
+                            <td><input type="number" min="0" max="11" placeholder="నెల"></td>
+                            <td><input type="number" min="0" max="30" placeholder="రోజు"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: left; padding-left: 15px; font-weight: 700;">పాద ప్రమాణం</td>
+                            <td><input type="number" min="0" placeholder="సం॥"></td>
+                            <td><input type="number" min="0" max="11" placeholder="నెల"></td>
+                            <td><input type="number" min="0" max="30" placeholder="రోజు"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: left; padding-left: 15px; font-weight: 700;">పాదమాత్రుక</td>
+                            <td><input type="number" min="0" placeholder="సం॥"></td>
+                            <td><input type="number" min="0" max="11" placeholder="నెల"></td>
+                            <td><input type="number" min="0" max="30" placeholder="రోజు"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: left; padding-left: 15px; font-weight: 700;">పాదనేపం</td>
+                            <td><input type="number" min="0" placeholder="సం॥"></td>
+                            <td><input type="number" min="0" max="11" placeholder="నెల"></td>
+                            <td><input type="number" min="0" max="30" placeholder="రోజు"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: left; padding-left: 15px; font-weight: 700;">జననకాల నక్షత్ర తుమిక</td>
+                            <td><input type="number" min="0" placeholder="సం॥"></td>
+                            <td><input type="number" min="0" max="11" placeholder="నెల"></td>
+                            <td><input type="number" min="0" max="30" placeholder="రోజు"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: left; padding-left: 15px; font-weight: 700;">జననకాల నక్షత్ర తూపేచం</td>
+                            <td><input type="number" min="0" placeholder="సం॥"></td>
+                            <td><input type="number" min="0" max="11" placeholder="నెల"></td>
+                            <td><input type="number" min="0" max="30" placeholder="రోజు"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: left; padding-left: 15px; font-weight: 700;">జననకాల మహాదశ ప్రమాణం</td>
+                            <td><input type="number" min="0" placeholder="సం॥"></td>
+                            <td><input type="number" min="0" max="11" placeholder="నెల"></td>
+                            <td><input type="number" min="0" max="30" placeholder="రోజు"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: left; padding-left: 15px; font-weight: 700;">జననకాల మహాదశ భుక్తి</td>
+                            <td><input type="number" min="0" placeholder="సం॥"></td>
+                            <td><input type="number" min="0" max="11" placeholder="నెల"></td>
+                            <td><input type="number" min="0" max="30" placeholder="రోజు"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: left; padding-left: 15px; font-weight: 700;">జననకాల మహాదశ శేషం</td>
+                            <td><input type="number" min="0" placeholder="సం॥"></td>
+                            <td><input type="number" min="0" max="11" placeholder="నెల"></td>
+                            <td><input type="number" min="0" max="30" placeholder="రోజు"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="page-header" style="margin: 30px 0 20px;">
+                <h1 style="font-size: 20px;">రవ్యాది సర్వగ్రహము సమయములు భలితాలు</h1>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>సంఖ్య</th>
+                            <th>గ్రహాః</th>
+                            <th>సంII</th>
+                            <th>గ్రహ సమయములు</th>
+                            <th>గ్రహ ఫలితములు</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td class="planet-name">రవి</td><td>06</td><td><input type="text" value="( ) సమయం"></td><td><input type="text" value="కల్యాణు"></td></tr>
+                        <tr><td>2</td><td class="planet-name">చంద్ర</td><td>10</td><td><input type="text" value="( ) సమయం"></td><td><input type="text" value="కల్యాణు"></td></tr>
+                        <tr><td>3</td><td class="planet-name">కుజ</td><td>07</td><td><input type="text" value="( ) సమయం"></td><td><input type="text" value="కల్యాణు"></td></tr>
+                        <tr><td>4</td><td class="planet-name">బుధ</td><td>17</td><td><input type="text" value="( ) సమయం"></td><td><input type="text" value="కల్యాణు"></td></tr>
+                        <tr><td>5</td><td class="planet-name">గురు</td><td>16</td><td><input type="text" value="( ) సమయం"></td><td><input type="text" value="కల్యాణు"></td></tr>
+                        <tr><td>6</td><td class="planet-name">శుక్ర</td><td>20</td><td><input type="text" value="( ) సమయం"></td><td><input type="text" value="కల్యాణు"></td></tr>
+                        <tr><td>7</td><td class="planet-name">శని</td><td>19</td><td><input type="text" value="( ) సమయం"></td><td><input type="text" value="కల్యాణు"></td></tr>
+                        <tr><td>8</td><td class="planet-name">రాహు</td><td>18</td><td><input type="text" value="( ) సమయం"></td><td><input type="text" value="కల్యాణు"></td></tr>
+                        <tr><td>9</td><td class="planet-name">కేతు</td><td>07</td><td><input type="text" value="( ) సమయం"></td><td><input type="text" value="కల్యాణు"></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: Dasha Antardasha Details - FIXED -->
+    <div class="page-container">
+        <div class="ornamental-corner top-left"></div>
+        <div class="ornamental-corner top-right"></div>
+        <div class="ornamental-corner bottom-left"></div>
+        <div class="ornamental-corner bottom-right"></div>
+        
+        <div class="page-header">
+            <h1>దశాంతర్దశాలు</h1>
+        </div>
+
+        <div class="page-content">
+            <div class="three-columns" id="dashaColumns">
+                <!-- Column 1: ముఖ్యభుక్తులు (Mahadasha) -->
+                <div class="column-section">
+                    <div class="column-header">ముఖ్యభుక్తులు (మహాదశ)</div>
+                    <div class="column-subheader">
+                        <div>దశ గ్రహం</div>
+                        <div>సంII</div>
+                        <div>నెల-రోజు</div>
+                    </div>
+                    <div id="mahadashaRows"></div>
+                </div>
+
+                <!-- Column 2: అంతర్భుక్తులు (Antardasha) -->
+                <div class="column-section">
+                    <div class="column-header">అంతర్భుక్తులు (అంతర్దశ)</div>
+                    <div class="column-subheader">
+                        <div>గ్రహం</div>
+                        <div>సంII</div>
+                        <div>నెల-రోజు</div>
+                    </div>
+                    <div id="antardashaRows"></div>
+                </div>
+
+                <!-- Column 3: ప్రత్యంతర్భుక్తులు (Pratyantardasha) -->
+                <div class="column-section">
+                    <div class="column-header">అంతర్దశలు</div>
+                    <div class="column-subheader">
+                        <div>గ్రహం</div>
+                        <div>సంII</div>
+                        <div>నెల-రోజు</div>
+                    </div>
+                    <div id="pratyantardashaRows"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 6: Planet Notes -->
+    <div class="page-container">
+        <div class="ornamental-corner top-left"></div>
+        <div class="ornamental-corner top-right"></div>
+        <div class="ornamental-corner bottom-left"></div>
+        <div class="ornamental-corner bottom-right"></div>
+        
+        <div class="page-header">
+            <h1>సవగ్రహాలు - అవస్థలు</h1>
+        </div>
+
+        <div class="page-content">
+            <div class="notes-section">
+                <div class="note-row"><div class="note-label">రవి</div><textarea class="note-input"></textarea></div>
+                <div class="note-row"><div class="note-label">చంద్ర</div><textarea class="note-input"></textarea></div>
+                <div class="note-row"><div class="note-label">కుజ</div><textarea class="note-input"></textarea></div>
+                <div class="note-row"><div class="note-label">బుధ</div><textarea class="note-input"></textarea></div>
+                <div class="note-row"><div class="note-label">గురు</div><textarea class="note-input"></textarea></div>
+                <div class="note-row"><div class="note-label">శుక్ర</div><textarea class="note-input"></textarea></div>
+                <div class="note-row"><div class="note-label">శని</div><textarea class="note-input"></textarea></div>
+                <div class="note-row"><div class="note-label">రాహు</div><textarea class="note-input"></textarea></div>
+                <div class="note-row"><div class="note-label">కేతు</div><textarea class="note-input"></textarea></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <button class="action-button" onclick="window.print()">🖨️ Print PDF</button>
+    </div>
+
+    <script>
+        // Planets for dasha rows
+        const planets = ['రవి', 'చంద్ర', 'కుజ', 'బుధ', 'గురు', 'శుక్ర', 'శని', 'రాహు', 'కేతు'];
+
+        // Build dasha rows for each column
+        function buildDashaRows(containerId) {
+            const container = document.getElementById(containerId);
+            planets.forEach(planet => {
+                // Planet label row
+                const labelRow = document.createElement('div');
+                labelRow.className = 'dasha-planet-label';
+                labelRow.textContent = planet;
+                container.appendChild(labelRow);
+
+                // Input row for సం॥ / నెల / రోజు
+                const inputRow = document.createElement('div');
+                inputRow.className = 'dasha-sub-row';
+
+                const yearInput = document.createElement('input');
+                yearInput.type = 'number';
+                yearInput.min = '0';
+                yearInput.placeholder = 'సం॥';
+                yearInput.title = 'సంవత్సరాలు';
+
+                const monthInput = document.createElement('input');
+                monthInput.type = 'number';
+                monthInput.min = '0';
+                monthInput.max = '11';
+                monthInput.placeholder = 'నెల';
+                monthInput.title = 'నెలలు (0-11)';
+
+                const dayInput = document.createElement('input');
+                dayInput.type = 'number';
+                dayInput.min = '0';
+                dayInput.max = '30';
+                dayInput.placeholder = 'రోజు';
+                dayInput.title = 'రోజులు (0-30)';
+
+                inputRow.appendChild(yearInput);
+                inputRow.appendChild(monthInput);
+                inputRow.appendChild(dayInput);
+                container.appendChild(inputRow);
+            });
+        }
+
+        buildDashaRows('mahadashaRows');
+        buildDashaRows('antardashaRows');
+        buildDashaRows('pratyantardashaRows');
+
+        // Load deity image
+        function loadDeityImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const content = document.getElementById('deityImageContent');
+                    content.innerHTML = `<img src="${e.target.result}" alt="Deity" style="width: 100%; height: 100%; object-fit: cover;">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Load baby photo
+        function loadBabyPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('babyPhotoPreview');
+                    preview.innerHTML = `<img src="${e.target.result}" alt="Baby" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // In-memory save
+        const formData = {};
+        document.querySelectorAll('input, textarea').forEach((input, index) => {
+            const key = `astro_field_${index}`;
+            if (formData[key]) input.value = formData[key];
+            input.addEventListener('input', () => { formData[key] = input.value; });
+        });
+    </script>
+</body>
+</html>
